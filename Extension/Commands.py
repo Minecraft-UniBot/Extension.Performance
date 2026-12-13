@@ -15,8 +15,8 @@ from typing import override
 from nonebot_plugin_alconna import Match
 from nonebot_plugin_uninfo import Uninfo
 
-from Scripts.Extensions import Command
-from Scripts.Utils import get_permission
+from Core.Extension import Command
+from Core.Utils import get_permission
 
 from . import extension
 

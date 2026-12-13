@@ -21,8 +21,8 @@
 集**指令（command）与配置**于一身，为 UniBot 提供服务器性能监测能力。
 
 - **类型**：`command`
-- **依赖**：内置 `Servers` 扩展（执行 RCON 指令）；占位符数据源可选依赖市场 `Placeholder` 扩展
-- **版本对应**：兼容 UniBot `*`
+- **依赖**：内置 `Servers` / `Background` 扩展（执行 RCON 指令、调度定时监控）；占位符数据源可选依赖市场 `Placeholder` 扩展
+- **版本对应**：兼容 UniBot `>= 2.0.0rc0`
 
 ## ✨ 功能一览
 
@@ -155,7 +155,7 @@ enabled = true
 | `max_mspt` | `0.0` | MSPT 高于该值告警，置 `0` 停用 |
 
 > 告警需同时满足：`monitor_enabled` 与至少一条阈值规则；发送目标为机器人的消息群。
-> 定时监控复用机器人的内置 **TaskService**（定时任务服务）注册周期任务，随扩展生命周期启停。
+> 定时监控复用机器人的内置 **BackgroundService**（后台事务服务）注册周期任务，随扩展生命周期启停。
 
 ---
 

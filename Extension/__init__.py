@@ -14,7 +14,7 @@ Performance 扩展包入口。
 
 from typing import override
 
-from Scripts.Extensions import Extension
+from Core.Extension import Extension
 
 from .Config import PerformanceConfig
 from .Services import PerformanceHelper

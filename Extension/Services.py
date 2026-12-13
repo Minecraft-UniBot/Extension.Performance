@@ -11,21 +11,21 @@ import re
 import time
 from typing import TYPE_CHECKING, Any
 
-from Scripts.Extensions.Builtin.Services.Servers import ServerService
-from Scripts.Extensions.Builtin.Services.Task import TaskService
-from Scripts.Logging import logger
-from Scripts.Utils import send_message_to_groups, strip_minecraft_color
+from Core.Builtin.Services.Background import BackgroundService
+from Core.Builtin.Services.Servers import ServerService
+from Core.Logging import logger
+from Core.Utils import send_message_to_groups, strip_minecraft_color
 
 from .Config import DEFAULT_MSPT_PATTERN, DEFAULT_TPS_PATTERN
 
 if TYPE_CHECKING:
     from nonebot.adapters.minecraft import Bot
 
-    from Scripts.Extensions import Extension
+    from Core.Extension import Extension
 
     from .Config import PerformanceConfig, Threshold
 
-# 定时监控任务名（登记到机器人全局 TaskService，避免与其它任务重名）
+# 定时监控任务名（登记到机器人全局 BackgroundService，避免与其它任务重名）
 _MONITOR_TASK_NAME = 'performance-monitor'
 
 # 目标服务器参数取值：显式指定全部服务器
@@ -51,20 +51,20 @@ class PerformanceHelper:
         config = self._config
         if not config.monitor_enabled:
             return
-        task_service = self._task_service()
-        if task_service is None:
-            logger.warning('TaskService unavailable, monitor not started.')
+        background_service = self._background_service()
+        if background_service is None:
+            logger.warning('BackgroundService unavailable, monitor not started.')
             return
-        if not task_service.add(_MONITOR_TASK_NAME, self.monitor_round, config.monitor_interval):
+        if not background_service.add(_MONITOR_TASK_NAME, self.monitor_round, config.monitor_interval):
             logger.warning(f'Monitor task {_MONITOR_TASK_NAME} could not be registered.')
             return
         logger.success('Performance monitor started.')
 
     async def stop(self) -> None:
         """停止定时监控任务并清空告警冷却状态。"""
-        task_service = self._task_service()
-        if task_service is not None:
-            task_service.remove(_MONITOR_TASK_NAME)
+        background_service = self._background_service()
+        if background_service is not None:
+            background_service.remove(_MONITOR_TASK_NAME)
         self._cooldowns.clear()
         logger.info('Performance monitor stopped.')
 
@@ -115,9 +115,9 @@ class PerformanceHelper:
         """获取内置服务器服务，缺失返回 None。"""
         return self._extension.api.get(ServerService)
 
-    def _task_service(self) -> TaskService | None:
-        """获取内置定时任务服务，缺失返回 None。"""
-        return self._extension.api.get(TaskService)
+    def _background_service(self) -> BackgroundService | None:
+        """获取内置后台事务服务，缺失返回 None。"""
+        return self._extension.api.get(BackgroundService)
 
     def _placeholder_service(self) -> Any | None:
         """按注册名获取占位符 API 服务（未安装时返回 None）。"""
