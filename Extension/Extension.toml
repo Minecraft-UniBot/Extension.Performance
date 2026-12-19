@@ -4,7 +4,7 @@ schema_version = 1
 [extension]
 id = "Performance"
 name = "性能监控"
-version = "1.0.1"
+version = "2.0.0"
 author = "UniBot"
 description = "查询 Minecraft 服务器 TPS/MSPT，支持指令、占位符多种数据源与定时阈值告警。"
 types = ["command"]
